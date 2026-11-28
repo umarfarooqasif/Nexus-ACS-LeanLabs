@@ -15,7 +15,7 @@ Review the installer and its dependencies before running it on a fresh test serv
 
 ## Network visualization
 
-For better network visualization, use [**Nexus Dashboard**](https://github.com/umarfarooqasif/GACS-Dashboard), a companion web interface for device monitoring, network topology and MikroTik integration.
+For better network visualization, use [**Nexus Dashboard**](https://github.com/umarfarooqasif/Nexus-Dashboard-LeanLabs), a companion web interface for device monitoring, network topology and MikroTik integration.
 
 Nexus Dashboard connects to an existing GenieACS deployment; it does not replace GenieACS.
 
