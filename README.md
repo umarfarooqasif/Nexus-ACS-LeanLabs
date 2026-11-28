@@ -1,52 +1,26 @@
-<!-- README.md (utama) -->
-<h1 align="center">GenieACS Auto Install</h1>
+# Nexus ACS
 
-<p align="center">
-  Panduan instalasi GenieACS untuk dua mode <b>Docker</b> dan <b>Non-Docker (Ubuntu 22.04)</b>.
-</p>
+GenieACS deployment tools for ISP infrastructure, adapted by Lean Labs from [GACS-Ubuntu-22.04](https://github.com/safrinnetwork/GACS-Ubuntu-22.04).
 
-<p align="center">
-  <!-- Tombol besar: Docker -->
-  <a href="./README-Docker.md" title="Buka panduan Docker">
-    <img alt="Docker Guide" height="36"
-         src="https://img.shields.io/badge/Docker-Guide-2496ED?logo=docker&logoColor=white">
-  </a>
-  &nbsp;&nbsp;
-  <!-- Tombol besar: Non Docker -->
-  <a href="./README-NonDocker.md" title="Buka panduan Non-Docker (Ubuntu 22.04)">
-    <img alt="Ubuntu Non-Docker 22.04" height="36"
-         src="https://img.shields.io/badge/Ubuntu-Non--Docker%20(22.04)-E95420?logo=ubuntu&logoColor=white">
-  </a>
-</p>
+The repository provides Docker-based and native Ubuntu installation scripts, along with GenieACS provisioning templates and virtual parameters.
 
----
+## Installation
 
-## Pilih Mode Instalasi
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <a href="./README-Docker.md" title="Panduan Docker">
-        <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker logo" width="64" height="64"><br/>
-        <b>Docker</b>
-      </a>
-      <br/>
-    </td>
-    <td align="center" width="50%">
-      <a href="./README-NonDocker.md" title="Panduan Non-Docker (Ubuntu 22.04)">
-        <img src="https://cdn.simpleicons.org/ubuntu/E95420" alt="Ubuntu logo" width="64" height="64"><br/>
-        <b>Ubuntu</b>
-      </a>
-      <br/>
-    </td>
-  </tr>
-</table>
+| Method | Guide |
+| --- | --- |
+| Docker (Ubuntu 18.04–24.04, as documented upstream) | [Docker installation](./README-Docker.md) |
+| Native Ubuntu 22.04 | [Native installation](./README-NonDocker.md) |
 
----
+Review the installer and its dependencies before running it on a fresh test server. Back up existing databases before importing provisioning templates. Keep management interfaces restricted to authorized networks.
 
-## Catatan
-Silakan pilih metode instalasi sesuai kebutuhan Anda
-- **Docker** - lebih cepat, mudah di-rollback, isolasi layanan.
-- **Non-Docker** - kontrol penuh di host Ubuntu 22.04 (Jammy).
-- Dashboard for better visualisation https://github.com/safrinnetwork/GACS-dashboard
+## Network visualization
 
-> Manual Guide - [README-Docker.md](./README-Docker.md) · [README-NonDocker.md](./README-NonDocker.md)
+For better network visualization, use [**Nexus Dashboard**](https://github.com/umarfarooqasif/GACS-Dashboard), a companion web interface for device monitoring, network topology and MikroTik integration.
+
+Nexus Dashboard connects to an existing GenieACS deployment; it does not replace GenieACS.
+
+## Credits and license
+
+Based on the original GACS-Ubuntu-22.04 project by [safrinnetwork](https://github.com/safrinnetwork). GenieACS and other upstream components retain their respective licenses and attribution.
+
+Distributed under the [GPL-3.0 license](./LICENSE). This distribution has not been independently deployment-tested or security-audited.
