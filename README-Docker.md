@@ -1,23 +1,21 @@
-# GACS — Docker Install (Ubuntu 18–24)
-
-![Ubuntu](https://img.shields.io/badge/Ubuntu-18.04%20%E2%80%93%2024.04-E95420?logo=ubuntu&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-Engine%20%2B%20Compose-2496ED?logo=docker&logoColor=white)
+# Nexus ACS — Docker Install (Ubuntu 18–24)
 
 > **Untuk** Ubuntu **18.04 hingga 24.04** dengan **Docker** & **Docker Compose**.
 
 ---
 
-## Catatan
+## Notes
 Panduan ini menginstal **GenieACS** menggunakan Docker/Compose beserta virtual parameter dari repo yang sudah tersedia.
 
 ---
 
-## Prasyarat
+## Prerequisites
 - Akses **root** ke VPS
 - Jika di VPS ada firewall pastikan port yang terbuka : **7547/TCP, 7557/TCP, 3000/TCP**
 
 ---
 
-## Instalasi GenieACS Docker + Zerotier ( VPS )
+## Installation GenieACS Docker + Zerotier ( VPS )
 ```bash
 # 1) Masuk sebagai root
 sudo su
@@ -32,7 +30,7 @@ bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Dock
 ```
 ```bash
 # 4) Download Script GACS
-git clone https://github.com/safrinnetwork/GACS-Ubuntu-22.04
+git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
 ```
 ```bash
 # 5) Masuk ke folder GACS
@@ -61,7 +59,7 @@ bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Dock
 ```
 ```bash
 # 4) Download Script GACS
-git clone https://github.com/safrinnetwork/GACS-Ubuntu-22.04
+git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
 ```
 ```bash
 # 5) Masuk ke folder GACS
@@ -133,3 +131,9 @@ Setelah **menambahkan parameter login**, buka **GenieACS UI → Provisions → S
 ## Video Panduan
 - **Docker** https://youtu.be/Jt0bW3Yq2d8?feature=shared
 
+
+## Companion dashboard
+
+For better network visualization, use [Nexus Dashboard](https://github.com/umarfarooqasif/GACS-Dashboard).
+
+Original installation guide and scripts: [safrinnetwork/GACS-Ubuntu-22.04](https://github.com/safrinnetwork/GACS-Ubuntu-22.04). Review scripts before execution, restrict management interfaces, and back up the database before any restore using `--drop`.
