@@ -1,43 +1,43 @@
 # Nexus ACS — Docker Install (Ubuntu 18–24)
 
-> **Untuk** Ubuntu **18.04 hingga 24.04** dengan **Docker** & **Docker Compose**.
+> **For** Ubuntu **18.04 through 24.04** with **Docker** & **Docker Compose**.
 
 ---
 
 ## Notes
-Panduan ini menginstal **GenieACS** menggunakan Docker/Compose beserta virtual parameter dari repo yang sudah tersedia.
+This guide installs **GenieACS** using Docker/Compose and the included virtual parameters.
 
 ---
 
 ## Prerequisites
-- Akses **root** ke VPS
-- Jika di VPS ada firewall pastikan port yang terbuka : **7547/TCP, 7557/TCP, 3000/TCP**
+- **Root** access to the VPS
+- If a firewall is enabled, allow the required ports only from authorized networks : **7547/TCP, 7557/TCP, 3000/TCP**
 
 ---
 
 ## Installation GenieACS Docker + Zerotier ( VPS )
 ```bash
-# 1) Masuk sebagai root
+# 1) Switch to root
 sudo su
 ```
 ```bash
-# 2) Update singkat
+# 2) Update packages
 apt update -y && apt upgrade -y && apt autoremove -y
 ```
 ```bash
-# 3) Pasang Docker + Compose (script otomatis)
+# 3) Install Docker and Compose (automated script)
 bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Docker/main/install.sh)
 ```
 ```bash
-# 4) Download Script GACS
+# 4) Clone the repository
 git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
 ```
 ```bash
-# 5) Masuk ke folder GACS
+# 5) Enter the repository directory
 cd GACS-Ubuntu-22.04
 ```
 ```bash
-# 6) Jalankan installer Docker
+# 6) Run the Docker installer
 chmod +x install-genieacs-docker.sh
 ./install-genieacs-docker.sh
 ```
@@ -46,27 +46,27 @@ chmod +x install-genieacs-docker.sh
 
 ## Instalasi GenieACS Docker ( Mini PC )
 ```bash
-# 1) Masuk sebagai root
+# 1) Switch to root
 sudo su
 ```
 ```bash
-# 2) Update singkat
+# 2) Update packages
 apt update -y && apt upgrade -y && apt autoremove -y
 ```
 ```bash
-# 3) Pasang Docker + Compose (script otomatis)
+# 3) Install Docker and Compose (automated script)
 bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Docker/main/install.sh)
 ```
 ```bash
-# 4) Download Script GACS
+# 4) Clone the repository
 git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
 ```
 ```bash
-# 5) Masuk ke folder GACS
+# 5) Enter the repository directory
 cd GACS-Ubuntu-22.04
 ```
 ```bash
-# 6) Jalankan installer Docker
+# 6) Run the Docker installer
 chmod +x docker-non-zerotier.sh
 ./docker-non-zerotier.sh
 ```
@@ -74,27 +74,27 @@ chmod +x docker-non-zerotier.sh
 ---
 
 ## Install Virtual Parameter (Docker)
-Untuk Instal Parameter `config`, `virtualParameters`, `presets`, dan `provisions`:
+To import `config`, `virtualParameters`, `presets`, dan `provisions`:
 
 ```bash
-# 1) Salin folder parameter ke container
-#   (dari direktori repo GACS)
+# 1) Copy the parameter directory into the container
+#   (from the repository directory)
 docker cp ./parameter/ genieacs-server:/tmp/
 ```
 ```bash
-# 2) Restore parameter ke database 'genieacs'
+# 2) Restore parameters to the database 'genieacs'
 docker exec genieacs-server mongorestore --db genieacs --collection config              --drop /tmp/parameter/config.bson
 docker exec genieacs-server mongorestore --db genieacs --collection virtualParameters   --drop /tmp/parameter/virtualParameters.bson
 docker exec genieacs-server mongorestore --db genieacs --collection presets             --drop /tmp/parameter/presets.bson
 docker exec genieacs-server mongorestore --db genieacs --collection provisions          --drop /tmp/parameter/provisions.bson
 ```
 ```bash
-# 3) Restart layanan (Compose)
+# 3) Restart services (Compose)
 cd /opt/genieacs-docker && docker-compose restart && sleep 15
 ```
 
-## Penting (Provisions → Inform)
-Setelah **menambahkan parameter login**, buka **GenieACS UI → Provisions → Show (Inform)** dan perbarui:
+## Important (Provisions → Inform)
+After **adding login parameters**, open **GenieACS UI → Provisions → Show (Inform)** and update:
 - `const url`
 - `const AcsUser`
 - `const AcsPass`
@@ -103,10 +103,10 @@ Setelah **menambahkan parameter login**, buka **GenieACS UI → Provisions → S
 
 ---
 
-## Konfigurasi MikroTik (TR‑069 via ZeroTier)
-1. **Install & join** ZeroTier di MikroTik.
-2. Pastikan ada **VLAN** yang terhubung ke **ONU**.
-3. Contoh rule firewall (sesuaikan `IP_ZEROTIER_VPS`, nama interface, dan port request ONU — contoh **58000**):
+## Configuration MikroTik (TR‑069 via ZeroTier)
+1. **Install & join** ZeroTier on MikroTik.
+2. Ensure a **VLAN** connects to the **ONU**.
+3. Example firewall rules (adjust `IP_ZEROTIER_VPS`, interface names, and ONU connection request port — example **58000**):
 
 ```bash
 /ip firewall filter add chain=forward connection-state=established,related action=accept
@@ -118,17 +118,17 @@ Setelah **menambahkan parameter login**, buka **GenieACS UI → Provisions → S
   in-interface=[NAMA_INTERFACE_VLAN] out-interface=[NAMA_INTERFACE_ZEROTIER] dst-port=7547 comment="ONU -> ACS CWMP"
 /ip firewall filter add chain=forward in-interface=[NAMA_INTERFACE_ZEROTIER] out-interface=[NAMA_INTERFACE_VLAN] action=accept
 ```
-> **Catatan:** Port **58000** adalah contoh Connection Request URL dari ONU — silakan sesuaikan dengan perangkat Anda.
+> **Note:** Port **58000** is an example ONU connection request port; adjust it for your device.
 
 ---
 
-## Templat Otomatis
+## Automation templates
 - ZeroTier Firewall Helper https://nangili.id/tools/zt_firewall.html
 - ZeroTier Config Helper https://nangili.id/tools/zt_config.html
 
 ---
 
-## Video Panduan
+## Video guide
 - **Docker** https://youtu.be/Jt0bW3Yq2d8?feature=shared
 
 
