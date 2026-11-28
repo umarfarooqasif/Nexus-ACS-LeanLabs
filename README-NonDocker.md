@@ -1,30 +1,28 @@
-# GACS — Non‑Docker Install (Ubuntu 22.04 Jammy)
-
-![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04%20Jammy-E95420?logo=ubuntu&logoColor=white)
+# Nexus ACS — Non‑Docker Install (Ubuntu 22.04 Jammy)
 
 > **Hanya Untuk** VPS **baru/fresh** dengan OS **Ubuntu 22.04 (Jammy)**.
 
 ---
 
-## Catatan
+## Notes
 Panduan ini menginstal **GenieACS** langsung di host beserta virtual parameter dari repo yang sudah tersedia.
 
 ---
 
-## Prasyarat
+## Prerequisites
 - Akses **root** ke VPS
 - Jika di VPS ada firewall pastikan port yang terbuka : **7547/TCP (CWMP), 7557/TCP (NBI), 3000/TCP (UI)**
 
 ---
 
-## Instalasi
+## Installation
 ```bash
 # 1) Masuk sebagai root
 sudo su
 ```
 ```bash
 # 2) Download Script GACS
-git clone https://github.com/safrinnetwork/GACS-Ubuntu-22.04
+git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
 ```
 ```bash
 # 3) Masuk ke folder GACS
@@ -120,3 +118,9 @@ zerotier-cli join [Network id]
 ## Video Panduan
 - **Non‑Docker** https://youtu.be/p_UNuq0rfg0
 
+
+## Companion dashboard
+
+For better network visualization, use [Nexus Dashboard](https://github.com/umarfarooqasif/GACS-Dashboard).
+
+Original installation guide and scripts: [safrinnetwork/GACS-Ubuntu-22.04](https://github.com/safrinnetwork/GACS-Ubuntu-22.04). Review scripts before execution, restrict management interfaces, and back up the database before any restore using `--drop`.
