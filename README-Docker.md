@@ -30,11 +30,11 @@ bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Dock
 ```
 ```bash
 # 4) Clone the repository
-git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
+git clone https://github.com/umarfarooqasif/Nexus-ACS-LeanLabs.git
 ```
 ```bash
 # 5) Enter the repository directory
-cd GACS-Ubuntu-22.04
+cd Nexus-ACS-LeanLabs
 ```
 ```bash
 # 6) Run the Docker installer
@@ -59,11 +59,11 @@ bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Dock
 ```
 ```bash
 # 4) Clone the repository
-git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
+git clone https://github.com/umarfarooqasif/Nexus-ACS-LeanLabs.git
 ```
 ```bash
 # 5) Enter the repository directory
-cd GACS-Ubuntu-22.04
+cd Nexus-ACS-LeanLabs
 ```
 ```bash
 # 6) Run the Docker installer
@@ -134,6 +134,6 @@ After **adding login parameters**, open **GenieACS UI → Provisions → Show (I
 
 ## Companion dashboard
 
-For better network visualization, use [Nexus Dashboard](https://github.com/umarfarooqasif/GACS-Dashboard).
+For better network visualization, use [Nexus Dashboard](https://github.com/umarfarooqasif/Nexus-Dashboard-LeanLabs).
 
 Original installation guide and scripts: [safrinnetwork/GACS-Ubuntu-22.04](https://github.com/safrinnetwork/GACS-Ubuntu-22.04). Review scripts before execution, restrict management interfaces, and back up the database before any restore using `--drop`.
