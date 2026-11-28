@@ -1,31 +1,31 @@
 # Nexus ACS — Non‑Docker Install (Ubuntu 22.04 Jammy)
 
-> **Hanya Untuk** VPS **baru/fresh** dengan OS **Ubuntu 22.04 (Jammy)**.
+> **Only for** a **fresh VPS** running **Ubuntu 22.04 (Jammy)**.
 
 ---
 
 ## Notes
-Panduan ini menginstal **GenieACS** langsung di host beserta virtual parameter dari repo yang sudah tersedia.
+This guide installs **GenieACS** directly on the host with the included virtual parameters.
 
 ---
 
 ## Prerequisites
-- Akses **root** ke VPS
-- Jika di VPS ada firewall pastikan port yang terbuka : **7547/TCP (CWMP), 7557/TCP (NBI), 3000/TCP (UI)**
+- **Root** access to the VPS
+- If a firewall is enabled, allow the required ports only from authorized networks : **7547/TCP (CWMP), 7557/TCP (NBI), 3000/TCP (UI)**
 
 ---
 
 ## Installation
 ```bash
-# 1) Masuk sebagai root
+# 1) Switch to root
 sudo su
 ```
 ```bash
-# 2) Download Script GACS
+# 2) Clone the repository
 git clone https://github.com/umarfarooqasif/GACS-Ubuntu-22.04.git
 ```
 ```bash
-# 3) Masuk ke folder GACS
+# 3) Enter the repository directory
 cd GACS-Ubuntu-22.04
 ```
 ```bash
@@ -33,15 +33,15 @@ cd GACS-Ubuntu-22.04
 apt-get update -y && apt-get install -y dos2unix
 ```
 ```bash
-# 5) Convert format script GACS
+# 5) Normalize script line endings
 dos2unix GACS-Jammy.sh
 ```
 ```bash
-# 6) Beri izin script GACS
+# 6) Make the installer executable
 chmod +x GACS-Jammy.sh
 ```
 ```bash
-# 7) Instal GACS
+# 7) Run the installer
 ./GACS-Jammy.sh
 ```
 
@@ -49,33 +49,33 @@ chmod +x GACS-Jammy.sh
 
 ## Install Parameter
 ```bash
-# 1) Masuk ke folder parameter di repo
+# 1) Enter the repository parameter directory
 cd parameter
 ```
 ```
-# 2) Install parameter
+# 2) Import parameters
 mongorestore --db genieacs --drop .
 ```
 ```
 # 3) Restart service GenieACS
 systemctl restart genieacs-{cwmp,ui,nbi}
 ```
-> Jika dump Anda berada di lokasi lain, sesuaikan path pada langkah nomor (2).
+> If your dump is stored elsewhere, adjust the path in step 2.
 
 ---
 
-## Penting (Provisions → Inform)
-Setelah **menambahkan parameter login**, buka **GenieACS UI → Provisions → Show (Inform)** dan perbarui:
+## Important (Provisions → Inform)
+After **adding login parameters**, open **GenieACS UI → Provisions → Show (Inform)** and update:
 - `const url`
 - `const AcsUser`
 - `const AcsPass`
 - `let ConnReqUser`
 - `const ConnReqPass`
 
-Simpan perubahan agar **Inform/Connection Request** sesuai dengan kredensial dan alamat ACS Anda.
+Save changes so Inform and Connection Request use your ACS address and credentials.
 
 ---
-## Konfigurasi Zerotier VPS
+## Configuration Zerotier VPS
 ```bash
 # Install Zerotier
 curl -s https://install.zerotier.com | sudo bash
@@ -84,16 +84,16 @@ curl -s https://install.zerotier.com | sudo bash
 # Join Network
 zerotier-cli join [Network id]
 ```
-> **Contoh:** [Network id] diganti dengan network yang sesuai dengan network id pada akun zerotier.
+> **Example:** Replace [Network id] with the network ID from your ZeroTier account.
 > ```bash
 > zerotier-cli join abcd1234
 > ```
 
 ---
-## Konfigurasi Zerotier MikroTik (TR‑069 via ZeroTier)
-1. **Install & join** ZeroTier di MikroTik.
-2. Pastikan ada **VLAN** yang terhubung ke **ONU**.
-3. Contoh rule firewall (sesuaikan `IP_ZEROTIER_VPS`, nama interface, dan port request ONU — contoh **58000**):
+## Configuration Zerotier MikroTik (TR‑069 via ZeroTier)
+1. **Install & join** ZeroTier on MikroTik.
+2. Ensure a **VLAN** connects to the **ONU**.
+3. Example firewall rules (adjust `IP_ZEROTIER_VPS`, interface names, and ONU connection request port — example **58000**):
 
 ```bash
 /ip firewall filter add chain=forward connection-state=established,related action=accept
@@ -105,17 +105,17 @@ zerotier-cli join [Network id]
   in-interface=[NAMA_INTERFACE_VLAN] out-interface=[NAMA_INTERFACE_ZEROTIER] dst-port=7547 comment="ONU -> ACS CWMP"
 /ip firewall filter add chain=forward in-interface=[NAMA_INTERFACE_ZEROTIER] out-interface=[NAMA_INTERFACE_VLAN] action=accept
 ```
-> **Catatan:** Port **58000** adalah contoh Connection Request URL dari ONU — silakan sesuaikan dengan perangkat Anda.
+> **Note:** Port **58000** is an example ONU connection request port; adjust it for your device.
 
 ---
 
-## Templat Otomatis
+## Automation templates
 - ZeroTier Firewall Helper https://nangili.id/tools/zt_firewall.html
 - ZeroTier Config Helper https://nangili.id/tools/zt_config.html
 
 ---
 
-## Video Panduan
+## Video guide
 - **Non‑Docker** https://youtu.be/p_UNuq0rfg0
 
 
