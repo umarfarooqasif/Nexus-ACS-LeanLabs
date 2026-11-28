@@ -75,7 +75,7 @@ After **adding login parameters**, open **GenieACS UI → Provisions → Show (I
 Save changes so Inform and Connection Request use your ACS address and credentials.
 
 ---
-## Configuration Zerotier VPS
+## ZeroTier configuration VPS
 ```bash
 # Install Zerotier
 curl -s https://install.zerotier.com | sudo bash
@@ -90,7 +90,7 @@ zerotier-cli join [Network id]
 > ```
 
 ---
-## Configuration Zerotier MikroTik (TR‑069 via ZeroTier)
+## ZeroTier configuration MikroTik (TR‑069 via ZeroTier)
 1. **Install & join** ZeroTier on MikroTik.
 2. Ensure a **VLAN** connects to the **ONU**.
 3. Example firewall rules (adjust `IP_ZEROTIER_VPS`, interface names, and ONU connection request port — example **58000**):
@@ -98,12 +98,12 @@ zerotier-cli join [Network id]
 ```bash
 /ip firewall filter add chain=forward connection-state=established,related action=accept
 /ip firewall filter add chain=forward action=accept protocol=tcp src-address=[IP_ZEROTIER_VPS] \
-  in-interface=[NAMA_INTERFACE_ZEROTIER] out-interface=[NAMA_INTERFACE_VLAN] dst-port=58000,7547 comment="ACS -> ONU"
+  in-interface=[INTERFACE_NAME_ZEROTIER] out-interface=[INTERFACE_NAME_VLAN] dst-port=58000,7547 comment="ACS -> ONU"
 /ip firewall filter add chain=forward action=accept protocol=tcp dst-address=[IP_ZEROTIER_VPS] \
-  in-interface=[NAMA_INTERFACE_VLAN] out-interface=[NAMA_INTERFACE_VLAN] src-port=58000,7547 comment="ONU -> ACS replies"
+  in-interface=[INTERFACE_NAME_VLAN] out-interface=[INTERFACE_NAME_VLAN] src-port=58000,7547 comment="ONU -> ACS replies"
 /ip firewall filter add chain=forward action=accept protocol=tcp dst-address=[IP_ZEROTIER_VPS] \
-  in-interface=[NAMA_INTERFACE_VLAN] out-interface=[NAMA_INTERFACE_ZEROTIER] dst-port=7547 comment="ONU -> ACS CWMP"
-/ip firewall filter add chain=forward in-interface=[NAMA_INTERFACE_ZEROTIER] out-interface=[NAMA_INTERFACE_VLAN] action=accept
+  in-interface=[INTERFACE_NAME_VLAN] out-interface=[INTERFACE_NAME_ZEROTIER] dst-port=7547 comment="ONU -> ACS CWMP"
+/ip firewall filter add chain=forward in-interface=[INTERFACE_NAME_ZEROTIER] out-interface=[INTERFACE_NAME_VLAN] action=accept
 ```
 > **Note:** Port **58000** is an example ONU connection request port; adjust it for your device.
 
