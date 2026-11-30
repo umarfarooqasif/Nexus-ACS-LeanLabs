@@ -122,5 +122,3 @@ zerotier-cli join [Network id]
 ## Companion dashboard
 
 For better network visualization, use [Nexus Dashboard](https://github.com/umarfarooqasif/Nexus-Dashboard-LeanLabs).
-
-Original installation guide and scripts: [safrinnetwork/GACS-Ubuntu-22.04](https://github.com/safrinnetwork/GACS-Ubuntu-22.04). Review scripts before execution, restrict management interfaces, and back up the database before any restore using `--drop`.
