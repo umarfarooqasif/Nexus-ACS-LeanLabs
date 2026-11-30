@@ -1,6 +1,6 @@
 # Nexus ACS
 
-GenieACS deployment tools for ISP infrastructure, adapted by Lean Labs from [GACS-Ubuntu-22.04](https://github.com/safrinnetwork/GACS-Ubuntu-22.04).
+GenieACS deployment tools for ISP infrastructure,by Lean Labs.
 
 The repository provides Docker-based and native Ubuntu installation scripts, along with GenieACS provisioning templates and virtual parameters.
 
@@ -20,7 +20,6 @@ For better network visualization, use [**Nexus Dashboard**](https://github.com/u
 Nexus Dashboard connects to an existing GenieACS deployment; it does not replace GenieACS.
 
 ## Credits and license
-
-Based on the original GACS-Ubuntu-22.04 project by [safrinnetwork](https://github.com/safrinnetwork). GenieACS and other upstream components retain their respective licenses and attribution.
-
+By Farooq Industries
+Based on the GenieACS
 Distributed under the [GPL-3.0 license](./LICENSE). This distribution has not been independently deployment-tested or security-audited.
