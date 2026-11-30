@@ -1,6 +1,6 @@
 # Nexus ACS
 
-GenieACS deployment tools for ISP infrastructure,by Lean Labs.
+GenieACS deployment tools for ISP infrastructur by Lean Labs.
 
 The repository provides Docker-based and native Ubuntu installation scripts, along with GenieACS provisioning templates and virtual parameters.
 
