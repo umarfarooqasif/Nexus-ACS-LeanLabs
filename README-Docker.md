@@ -26,7 +26,7 @@ apt update -y && apt upgrade -y && apt autoremove -y
 ```
 ```bash
 # 3) Install Docker and Compose (automated script)
-bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Docker/main/install.sh)
+bash <(curl -s https://raw.githubusercontent.com/umarfarooqasif/Auto-Install-Docker/main/install.sh)
 ```
 ```bash
 # 4) Clone the repository
@@ -55,7 +55,7 @@ apt update -y && apt upgrade -y && apt autoremove -y
 ```
 ```bash
 # 3) Install Docker and Compose (automated script)
-bash <(curl -s https://raw.githubusercontent.com/safrinnetwork/Auto-Install-Docker/main/install.sh)
+bash <(curl -s https://raw.githubusercontent.com/umarfarooqasif/Auto-Install-Docker/main/install.sh)
 ```
 ```bash
 # 4) Clone the repository
@@ -135,5 +135,3 @@ After **adding login parameters**, open **GenieACS UI → Provisions → Show (I
 ## Companion dashboard
 
 For better network visualization, use [Nexus Dashboard](https://github.com/umarfarooqasif/Nexus-Dashboard-LeanLabs).
-
-Original installation guide and scripts: [safrinnetwork/GACS-Ubuntu-22.04](https://github.com/safrinnetwork/GACS-Ubuntu-22.04). Review scripts before execution, restrict management interfaces, and back up the database before any restore using `--drop`.
