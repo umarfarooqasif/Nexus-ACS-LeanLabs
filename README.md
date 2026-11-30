@@ -22,4 +22,4 @@ Nexus Dashboard connects to an existing GenieACS deployment; it does not replace
 ## Credits and license
 By Farooq Industries
 Based on the GenieACS
-Distributed under the [GPL-3.0 license](./LICENSE). This distribution has not been independently deployment-tested or security-audited.
+Distributed under the [GPL-3.0 license](./LICENSE).
